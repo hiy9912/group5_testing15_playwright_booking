@@ -2,12 +2,7 @@ import { expect, test } from "../../../fixtures/page-fixture";
 import { searchData } from "../../../test-data/SearchAndExplore-data";
 
 test.describe("Filter - Bộ lọc kết quả tìm kiếm", () => {
-  /**
-   * Trước mỗi testcase:
-   * 1. Mở trang Home
-   * 2. Thực hiện tìm kiếm với dữ liệu hợp lệ
-   * 3. Chuyển sang trang danh sách phòng
-   */
+  
   test.beforeEach(async ({ page, searchPage }) => {
     await page.goto("https://demo5.cybersoft.edu.vn/");
 

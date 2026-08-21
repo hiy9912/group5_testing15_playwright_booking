@@ -43,16 +43,7 @@ export class SearchPage extends BasePage {
     // Search form
     // ============================================================
 
-    /*
-     * HTML thực tế:
-     *
-     * <div class="... cursor-pointer">
-     *   <p>Địa điểm</p>
-     *   <p>Bạn sắp đi đâu?</p>
-     * </div>
-     *
-     * Tìm div cursor-pointer chứa text "Địa điểm".
-     */
+ 
     this.locationField = page
       .locator("div.cursor-pointer")
       .filter({
@@ -62,23 +53,12 @@ export class SearchPage extends BasePage {
       })
       .first();
 
-    /*
-     * Placeholder:
-     * "Bạn sắp đi đâu?"
-     */
+   
     this.locationPlaceholder = page.getByText("Bạn sắp đi đâu?", {
       exact: true,
     });
 
-    /*
-     * HTML thực tế của ô ngày:
-     *
-     * <div class="col-span-4 ... cursor-pointer ...">
-     *   <p>20/08/2026 – 27/08/2026</p>
-     * </div>
-     *
-     * Không hard-code ngày vì ngày trên website có thể thay đổi.
-     */
+  
     this.dateField = page
       .locator("div.cursor-pointer")
       .filter({
@@ -86,18 +66,12 @@ export class SearchPage extends BasePage {
       })
       .first();
 
-    /*
-     * Ô "Thêm khách"
-     */
+   
     this.guestField = page.getByText("Thêm khách", {
       exact: true,
     });
 
-    /*
-     * HTML thực tế của icon tìm kiếm:
-     *
-     * <span role="img" aria-label="search">
-     */
+    
     this.searchButton = page.getByRole("img", {
       name: "search",
     });
@@ -116,9 +90,7 @@ export class SearchPage extends BasePage {
     // Date picker
     // ============================================================
 
-    /*
-     * Website sử dụng react-date-range.
-     */
+    
     this.datePopup = page.locator(".rdrDateRangePickerWrapper");
 
     this.previousMonthButton = this.datePopup.locator(".rdrPprevButton");
@@ -129,23 +101,13 @@ export class SearchPage extends BasePage {
     // Guest popup
     // ============================================================
 
-    /*
-     * Popup thực tế:
-     *
-     * Khách
-     *   -
-     *   1
-     *   +
-     */
     this.guestPopup = page
       .getByText("Khách", {
         exact: true,
       })
       .locator("..");
 
-    /*
-     * Lấy số lượng khách.
-     */
+    
     this.guestCountLabel = this.guestPopup
       .locator("div")
       .filter({
@@ -153,14 +115,10 @@ export class SearchPage extends BasePage {
       })
       .last();
 
-    /*
-     * Nút "-" là button đầu tiên.
-     */
+    
     this.guestDecreaseButton = this.guestPopup.getByRole("button").first();
 
-    /*
-     * Nút "+" là button cuối cùng.
-     */
+    
     this.guestIncreaseButton = this.guestPopup.getByRole("button").last();
   }
 
@@ -321,10 +279,7 @@ export class SearchPage extends BasePage {
       .first();
   }
 
-  // Tìm đúng ngày
-  // Không lấy:
-  // - ngày disabled
-  // - ngày passive của tháng kế bên
+ 
   const day = month
     .locator(
       `.rdrDay:not(.rdrDayDisabled):not(.rdrDayPassive)`,
@@ -338,14 +293,12 @@ export class SearchPage extends BasePage {
     })
     .first();
 
-  // Đảm bảo ngày tồn tại
+
   await expect(day).toBeVisible({
     timeout: 10000,
   });
 
-  // Website có header/navbar che lên vùng ngày,
-  // nên dùng force để Playwright thực hiện click
-  // trực tiếp vào ngày đã xác định.
+  
   await day.click({
     force: true,
   });
